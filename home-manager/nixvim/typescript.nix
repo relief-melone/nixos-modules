@@ -35,7 +35,7 @@
     # Non hybrid mode
     extraConfigLua = ''
       local vue_language_server_path = "${pkgs.vue-language-server}"
-      local typescript_plugin_path = language_server_path .. "/lib/language-tools/packages/language-server/node_modules/@vue/typescript-plugin"
+      local typescript_plugin_path = vue_language_server_path .. "/lib/language-tools/packages/language-server/node_modules/@vue/typescript-plugin"
       local tsserver_filetypes = { 'typescript', 'javascript', 'vue' }
       local lspconfig = vim.lsp.config
 
