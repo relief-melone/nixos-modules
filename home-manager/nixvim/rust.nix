@@ -22,6 +22,10 @@
       };
     };
     extraConfigLua = ''
+        if vim.env.AOC_RUST_WORKSHOP == "1" and vim.fn.executable("cargo") == 1 then
+          dofile("${./rust-workshop.lua}")
+        end
+
         -- DEBUG RUST
         dap.adapters.lldb = {
           type = 'executable',
