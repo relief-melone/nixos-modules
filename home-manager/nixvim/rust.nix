@@ -22,7 +22,7 @@
       };
     };
     extraConfigLua = ''
-        if vim.env.AOC_RUST_WORKSHOP == "1" and vim.fn.executable("cargo") == 1 then
+        if vim.fn.executable("cargo") == 1 and vim.fn.executable("rustc") == 1 then
           dofile("${./rust-workshop.lua}")
         end
 

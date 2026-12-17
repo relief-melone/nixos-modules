@@ -36,8 +36,10 @@ local function check(buf, file, version)
       assert(vim.uv.fs_symlink(root .. "/" .. name, scratch .. "/" .. name))
     end
   end
-  for _, name in ipairs({ "Cargo.toml", "Cargo.lock" }) do
-    assert(vim.uv.fs_copyfile(root .. "/" .. name, scratch .. "/" .. name))
+  assert(vim.uv.fs_copyfile(root .. "/Cargo.toml", scratch .. "/Cargo.toml"))
+  local locked = vim.fn.filereadable(root .. "/Cargo.lock") == 1
+  if locked then
+    assert(vim.uv.fs_copyfile(root .. "/Cargo.lock", scratch .. "/Cargo.lock"))
   end
   for name, kind in vim.fs.dir(root .. "/src", { depth = math.huge }) do
     local path = "src/" .. name
@@ -55,7 +57,8 @@ local function check(buf, file, version)
     end
   end
 
-  local cmd = { "cargo", "check", "--locked", "--message-format=json" }
+  local cmd = { "cargo", "check", "--offline", "--message-format=json" }
+  if locked then table.insert(cmd, "--locked") end
   local day = file:match("^src/(day%d+)/")
   if day then
     vim.list_extend(cmd, { "--bin", day })
